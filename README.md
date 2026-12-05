@@ -20,6 +20,8 @@ The repository contains 58 source files. Its Git history begins with a repositor
 
 ## Building and integration
 
+For development guidance, see [AGENTS.md](AGENTS.md), [BUILD.md](BUILD.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [ARCHITECTURE.md](ARCHITECTURE.md). These describe the shared library, consumer builds and compatibility requirements.
+
 There is no checked-in solution, project, makefile, package definition, or automated test suite. Build integration belongs to the consuming project or support-library build.
 
 - Obtain the corresponding headers from [LTRData/include](https://github.com/LTRData/include) and add them to the compiler's include path. Common dependencies include `winstrct.h`, `wio.h`, `wsocket.hpp`, `ntfileio.hpp`, and `ntdll.h`.
