@@ -36,4 +36,6 @@ The files preserve different generations of Windows support code. For example, `
 
 ## Licensing
 
-This repository currently has no root license file or explicit license notices in its source files. Contact the maintainer to clarify licensing for reuse. The companion header repository contains separate notices that should be checked for the headers used.
+The original source files are licensed under the [MIT License](LICENSE). Each C and C++ source file includes the complete MIT copyright and permission notice so the notice accompanies individual copies.
+
+This repository contains the separately compiled part of WinStructured and related portability code declared in [LTRData/include](https://github.com/LTRData/include), for routines not suitable for inline definitions in headers. Select the implementations needed by the consumer and preserve the applicable notices when reusing them. The companion header repository has file-specific licensing, including third-party material; this MIT grant does not change those terms or the terms of external SDKs, libraries and dependencies.
