@@ -1,0 +1,12 @@
+# WinStructured implementation instructions
+
+Read [README.md](README.md), [ARCHITECTURE.md](ARCHITECTURE.md), [BUILD.md](BUILD.md) and [CONTRIBUTING.md](CONTRIBUTING.md). This is the non-inline implementation part of WinStructured and associated Windows portability code. The companion [include](https://github.com/LTRData/include) repository contains declarations and inline implementations. Consumers choose individual sources or matching libraries; this repository does not define one complete build.
+
+- Identify the consumer, target architecture, compiler/runtime, character-set macros and corresponding header before editing. Preserve C/C++ linkage, calling conventions, signatures, ABI and existing error/ownership contracts. Coordinate any declaration changes in include.
+- Keep shared implementation logic here rather than duplicating fixes in applications. Reuse an existing helper where suitable. Do not move functions inline merely to avoid linking or compile all files together; some sources are historical variants or experiments.
+- Preserve historical compiler and Windows compatibility where applicable. Do not infer current support from legacy code or remove it solely because a modern API exists. Verify any change to native/CRT calls against the intended ntdll.dll/crtdll.dll or SDK interface and OS version; record evidence for undocumented behavior.
+- Review handle and allocation lifetimes, matching deallocators, buffer bounds, short I/O, error propagation, character conversion and overlapped completion/cancellation. Preserve caller-visible behavior and consider both ANSI and Unicode variants when fixing shared logic.
+- POSIX-named functions are selective Win32/CRT adapters, not full POSIX implementations. Verify flags, error mappings and semantics against actual consumer needs; do not silently claim support for unsupported operations or stronger durability guarantees.
+- Preserve full MIT notices. Companion headers may have different licenses; do not relicense imported material or silently add externally sourced code. Keep LF line endings and follow surrounding code style and consumer warning settings.
+- Verify selected sources through real consumer builds and focused regression tests or harnesses. Distinguish compile, link and runtime evidence; report untested architectures and legacy configurations. Do not suppress warnings or weaken tests to make a build pass.
+- Keep changes scoped. Do not change signing, release or publishing policy, or merge PRs, without maintainer authorization.
